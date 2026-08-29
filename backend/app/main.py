@@ -5,6 +5,7 @@ from passlib.context import CryptContext
 from app.core.database import get_db, Base, engine
 from app.models.user import User
 from app.schemas.user import UserCreate
+from app.routers.auth import router as auth_router
 
 
 Base.metadata.create_all(bind=engine)
@@ -14,6 +15,7 @@ app = FastAPI(
     description="Agricultural Market Linkage Platform",
     version="1.0.0"
 )
+app.include_router(auth_router)
 
 
 # Password hashing
