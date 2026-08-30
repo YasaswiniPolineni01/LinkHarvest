@@ -1,9 +1,20 @@
+from app.models.buyer import BuyerProfile
+from app.models.crop import CropRecord
+from app.models.post import SupplyDemandPost
+from app.models.market_price import MarketPrice
+
+from app.routers.farmers import router as farmers_router
+from app.routers.buyers import router as buyers_router
+from app.routers.crops import router as crops_router
+from app.routers.posts import router as posts_router
+from app.routers.market import router as market_router
 from fastapi import Depends, HTTPException, FastAPI
 from sqlalchemy.orm import Session
 from passlib.context import CryptContext
 
 from app.core.database import get_db, Base, engine
 from app.models.user import User
+from app.models.farmer import FarmerProfile
 from app.schemas.user import UserCreate
 from app.routers.auth import router as auth_router
 
@@ -16,7 +27,11 @@ app = FastAPI(
     version="1.0.0"
 )
 app.include_router(auth_router)
-
+app.include_router(farmers_router)
+app.include_router(buyers_router)
+app.include_router(crops_router)
+app.include_router(posts_router)
+app.include_router(market_router)
 
 # Password hashing
 pwd_context = CryptContext(
