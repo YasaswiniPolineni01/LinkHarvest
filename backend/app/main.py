@@ -18,7 +18,7 @@ from app.models.farmer import FarmerProfile
 from app.schemas.user import UserCreate
 from app.routers.auth import router as auth_router
 from app.routers.decision import router as decision_router
-
+from app.routers.intelligence import router as intelligence_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -34,6 +34,7 @@ app.include_router(crops_router)
 app.include_router(posts_router)
 app.include_router(market_router)
 app.include_router(decision_router)
+app.include_router(intelligence_router)
 
 # Password hashing
 pwd_context = CryptContext(
