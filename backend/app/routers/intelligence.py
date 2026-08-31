@@ -1,7 +1,12 @@
 from fastapi import APIRouter, HTTPException, Query
 
 from app.schemas.weather import WeatherResponse
+from app.schemas.satellite import SatelliteConditionResponse
+
 from app.services.weather_service import get_weather
+from app.services.satellite_service import (
+    calculate_satellite_condition,
+)
 
 
 router = APIRouter(
@@ -38,4 +43,27 @@ def weather(
         raise HTTPException(
             status_code=502,
             detail=f"Weather service error: {str(exc)}",
+        )
+
+
+@router.get(
+    "/crop-condition",
+    response_model=SatelliteConditionResponse,
+)
+def crop_condition(
+    location: str,
+    latitude: float,
+    longitude: float,
+):
+    try:
+        return calculate_satellite_condition(
+            location=location,
+            latitude=latitude,
+            longitude=longitude,
+        )
+
+    except Exception as exc:
+        raise HTTPException(
+            status_code=502,
+            detail=f"Satellite service error: {str(exc)}",
         )
