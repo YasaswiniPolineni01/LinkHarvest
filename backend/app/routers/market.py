@@ -1,3 +1,4 @@
+from app.services.market_data_service import fetch_market_prices
 from datetime import date, timedelta
 from statistics import mean, pstdev
 
@@ -168,3 +169,27 @@ def market_analysis(
 
         "seasonality": seasonality
     }
+@router.post("/import")
+def import_market_prices(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    if current_user.role != "admin":
+        raise HTTPException(
+            status_code=403,
+            detail="Only admins can import market price data"
+        )
+
+    try:
+        result = fetch_market_prices(db)
+
+        return {
+            "message": "Market prices imported successfully",
+            **result
+        }
+
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Market data import failed: {str(e)}"
+        )
