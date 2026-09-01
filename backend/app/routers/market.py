@@ -3,7 +3,7 @@ from statistics import mean, pstdev
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-
+from sqlalchemy import func
 from app.core.database import get_db
 from app.core.auth import get_current_user
 from app.models.market_price import MarketPrice
@@ -51,11 +51,10 @@ def market_analysis(
     db: Session = Depends(get_db)
 ):
     today = date.today()
-
     records = db.query(MarketPrice).filter(
-        MarketPrice.crop == crop,
-        MarketPrice.market == market,
-        MarketPrice.location == location,
+        func.lower(MarketPrice.crop) == crop.strip().lower(),
+        func.lower(MarketPrice.market) == market.strip().lower(),
+        func.lower(MarketPrice.location) == location.strip().lower(),
         MarketPrice.price_date <= today
     ).order_by(
         MarketPrice.price_date.asc()
@@ -66,7 +65,6 @@ def market_analysis(
             status_code=404,
             detail="No market price data found"
         )
-
     def get_period(days: int):
         start_date = today - timedelta(days=days - 1)
 

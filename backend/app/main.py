@@ -20,6 +20,7 @@ from app.schemas.user import UserCreate
 from app.routers.auth import router as auth_router
 from app.routers.decision import router as decision_router
 from app.routers.intelligence import router as intelligence_router
+from passlib.context import CryptContext
 
 Base.metadata.create_all(bind=engine)
 
