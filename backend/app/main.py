@@ -1,3 +1,4 @@
+import bcrypt
 from app.models.buyer import BuyerProfile
 from app.models.crop import CropRecord
 from app.models.post import SupplyDemandPost
@@ -8,9 +9,9 @@ from app.routers.buyers import router as buyers_router
 from app.routers.crops import router as crops_router
 from app.routers.posts import router as posts_router
 from app.routers.market import router as market_router
+from app.routers.matching import router as matching_router
 from fastapi import Depends, HTTPException, FastAPI
 from sqlalchemy.orm import Session
-from passlib.context import CryptContext
 
 from app.core.database import get_db, Base, engine
 from app.models.user import User
@@ -35,13 +36,13 @@ app.include_router(posts_router)
 app.include_router(market_router)
 app.include_router(decision_router)
 app.include_router(intelligence_router)
+app.include_router(matching_router)
 
 # Password hashing
 pwd_context = CryptContext(
     schemes=["bcrypt"],
     deprecated="auto"
 )
-
 
 @app.get("/")
 def root():
@@ -74,8 +75,10 @@ def register_user(
             detail="Email already registered"
         )
 
-    # Hash the password before storing it
-    hashed_password = pwd_context.hash(user_data.password)
+    hashed_password = bcrypt.hashpw(
+    user_data.password.encode("utf-8"),
+    bcrypt.gensalt()
+).decode("utf-8")
 
     new_user = User(
         name=user_data.name,
