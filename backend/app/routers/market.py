@@ -167,8 +167,15 @@ def market_analysis(
             )
         },
 
-        "seasonality": seasonality
-    }
+        "seasonality": seasonality,
+        "price_history": [
+          {
+            "date": r.price_date,
+            "price": r.price
+           }
+           for r in records
+         ]
+      }
 @router.post("/import")
 def import_market_prices(
     current_user: User = Depends(get_current_user),

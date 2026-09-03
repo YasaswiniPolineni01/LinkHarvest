@@ -11,6 +11,8 @@ from app.routers.posts import router as posts_router
 from app.routers.market import router as market_router
 from app.routers.matching import router as matching_router
 from fastapi import Depends, HTTPException, FastAPI
+from fastapi import Depends, HTTPException, FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db, Base, engine
@@ -28,6 +30,16 @@ app = FastAPI(
     title="LinkHarvest",
     description="Agricultural Market Linkage Platform",
     version="1.0.0"
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 app.include_router(auth_router)
 app.include_router(farmers_router)

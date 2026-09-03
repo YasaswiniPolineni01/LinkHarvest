@@ -4,7 +4,6 @@ from datetime import datetime, timedelta
 
 import numpy as np
 import requests
-import rasterio
 from dotenv import load_dotenv
 
 
@@ -47,7 +46,9 @@ def calculate_satellite_condition(
     location: str,
     latitude: float,
     longitude: float,
-):
+):  
+    import rasterio
+
     access_token = get_access_token()
 
     end_date = datetime.utcnow()
